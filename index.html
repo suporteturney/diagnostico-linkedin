@@ -1,0 +1,1588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Diagnóstico de LinkedIn · Turney Academy</title>
+  <meta name="description" content="Descubra quais palavras-chave usar no LinkedIn para ser encontrado por recrutadores internacionais. Método validado com +1.000 aprovados em +25 países." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Catamaran:wght@400;600;700;800&family=Merriweather:ital,wght@1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:       #0E152F;
+      --navy-deep:  #060A1F;
+      --champagne:  #C9A876;
+      --champagne-light: #E8D9BA;
+      --brown:      #73452B;
+      --bege:       #E8DEC4;
+      --linho:      #FAF7F0;
+      --white:      #FFFFFF;
+      --border-gold: rgba(201,168,118,0.22);
+      --border-bege: rgba(14,21,47,0.12);
+      --r-sm: 4px;
+      --r-md: 10px;
+      --r-lg: 14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Catamaran', sans-serif;
+      background: var(--linho);
+      color: var(--navy);
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── HEADER ─── */
+    .site-header {
+      background: var(--navy);
+      border-bottom: 1px solid var(--border-gold);
+      padding: 0 1.5rem;
+      height: 54px;
+      display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .logo { display: flex; align-items: center; gap: 9px; text-decoration: none; }
+    .logo-mark {
+      width: 28px; height: 28px;
+      border: 1.5px solid var(--champagne); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 13px; color: var(--champagne);
+    }
+    .logo-name {
+      font-weight: 700; font-size: 11px; color: var(--white);
+      letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.1;
+    }
+    .logo-sub { font-size: 9px; color: var(--champagne); letter-spacing: 0.05em; display: block; }
+    .header-right { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--champagne); font-weight: 700; }
+
+    /* ─── HERO ─── */
+    .hero {
+      background: var(--navy-deep);
+      padding: 4rem 1.5rem 5rem;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .hero-ring {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(201,168,118,0.07);
+      pointer-events: none;
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+    }
+    .hero-inner { position: relative; max-width: 600px; margin: 0 auto; }
+    .hero-eyebrow {
+      font-size: 10px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--champagne); margin-bottom: 1.1rem;
+    }
+    .hero h1 {
+      font-weight: 800; font-size: clamp(1.8rem, 7vw, 3rem);
+      line-height: 1.05; color: var(--white);
+      text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 0.2rem;
+    }
+    .hero h1 em { color: var(--champagne); font-style: normal; display: block; }
+    .hero-quote {
+      font-family: 'Merriweather', serif; font-style: italic;
+      font-size: 0.9rem; color: rgba(255,255,255,0.38);
+      margin: 1.25rem auto 2.25rem; max-width: 360px; line-height: 1.8;
+    }
+    .hero-stats {
+      display: flex; border: 1px solid var(--border-gold);
+      border-radius: var(--r-sm); overflow: hidden;
+      max-width: 380px; margin: 0 auto;
+    }
+    .hero-stat { flex: 1; padding: 1.1rem 0.5rem; text-align: center; border-right: 1px solid var(--border-gold); }
+    .hero-stat:last-child { border-right: none; }
+    .hero-stat strong { display: block; font-weight: 800; font-size: 1.25rem; color: var(--champagne); line-height: 1; }
+    .hero-stat span { font-size: 9px; text-transform: uppercase; letter-spacing: 0.07em; color: rgba(255,255,255,0.3); margin-top: 3px; display: block; }
+
+    /* ─── GAME CONTAINER ─── */
+    .game-wrap { max-width: 600px; margin: 0 auto; padding: 1.75rem 1.25rem 5rem; min-height: 400px; }
+
+    /* ─── PROGRESS BAR ─── */
+    .progress-bar-wrap {
+      display: flex; align-items: center; gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+    .progress-track { flex: 1; height: 2px; background: rgba(14,21,47,0.12); border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: var(--champagne); border-radius: 999px; transition: width 0.4s ease; }
+    .progress-label { font-size: 10px; font-weight: 700; letter-spacing: 0.08em; color: var(--champagne); white-space: nowrap; min-width: 40px; text-align: right; }
+
+    /* ─── QUESTION CARD ─── */
+    .q-card {
+      background: var(--navy);
+      border-radius: var(--r-lg); padding: 1.75rem 1.5rem;
+      margin-bottom: 1rem;
+      animation: slideUp 0.3s ease;
+    }
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .q-stage-label {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--champagne);
+      margin-bottom: 0.6rem; display: block;
+    }
+    .q-text {
+      font-weight: 800; font-size: clamp(1.05rem, 3.5vw, 1.2rem);
+      color: var(--white); line-height: 1.35; margin-bottom: 1.1rem;
+    }
+    .q-tip {
+      display: flex; gap: 8px; align-items: flex-start;
+      border-top: 1px solid var(--border-gold);
+      padding-top: 0.9rem; margin-bottom: 1.1rem;
+    }
+    .q-tip svg { flex-shrink: 0; margin-top: 2px; }
+    .q-tip-text {
+      font-family: 'Merriweather', serif; font-style: italic;
+      font-size: 12px; color: rgba(255,255,255,0.38); line-height: 1.7;
+    }
+    textarea, input[type="text"], input[type="email"], input[type="tel"] {
+      width: 100%; padding: 0.85rem 1rem;
+      font-size: 15px; font-family: 'Catamaran', sans-serif;
+      color: var(--white); background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,118,0.22);
+      border-radius: var(--r-sm); outline: none;
+      transition: border-color 0.2s, background 0.2s; line-height: 1.55;
+    }
+    textarea { resize: none; min-height: 88px; }
+    textarea:focus, input:focus {
+      border-color: var(--champagne); background: rgba(255,255,255,0.07);
+    }
+    textarea::placeholder, input::placeholder { color: rgba(255,255,255,0.2); }
+
+
+
+
+    /* ─── INTRO SCREEN ─── */
+    .intro-card {
+      background: var(--navy); border-radius: var(--r-lg);
+      overflow: hidden; animation: slideUp 0.4s ease;
+    }
+    .intro-top {
+      background: var(--navy-deep); padding: 2.5rem 1.75rem 2rem;
+      text-align: center; position: relative; overflow: hidden;
+    }
+    .intro-top::before {
+      content: ''; position: absolute;
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 340px; height: 340px; border-radius: 50%;
+      border: 1px solid rgba(201,168,118,0.08); pointer-events: none;
+    }
+    .intro-top::after {
+      content: ''; position: absolute;
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 200px; height: 200px; border-radius: 50%;
+      border: 1px solid rgba(201,168,118,0.12); pointer-events: none;
+    }
+    .intro-icon {
+      width: 56px; height: 56px; margin: 0 auto 1.25rem;
+      border: 1.5px solid var(--champagne); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      position: relative;
+    }
+    .intro-pulse {
+      position: absolute; inset: -8px; border-radius: 50%;
+      border: 1px solid rgba(201,168,118,0.2);
+      animation: pulseRing 2s ease-out infinite;
+    }
+    .intro-eyebrow {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--champagne); margin-bottom: 0.6rem;
+      position: relative;
+    }
+    .intro-title {
+      font-weight: 800; font-size: clamp(1.3rem, 4vw, 1.65rem);
+      color: var(--white); text-transform: uppercase; letter-spacing: 0.02em;
+      line-height: 1.2; margin-bottom: 0.85rem; position: relative;
+    }
+    .intro-title em { color: var(--champagne); font-style: normal; }
+    .intro-subtitle {
+      font-family: 'Merriweather', serif; font-style: italic;
+      font-size: 13px; color: rgba(255,255,255,0.45);
+      line-height: 1.75; max-width: 360px; margin: 0 auto;
+      position: relative;
+    }
+    .intro-bottom { padding: 1.75rem; }
+    .intro-items { margin-bottom: 1.5rem; }
+    .intro-item {
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 0.65rem 0; border-bottom: 1px solid var(--border-gold);
+    }
+    .intro-item:last-child { border-bottom: none; }
+    .intro-item-icon {
+      width: 22px; height: 22px; flex-shrink: 0;
+      background: rgba(201,168,118,0.12); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; margin-top: 1px;
+    }
+    .intro-item-text { font-size: 13px; color: rgba(255,255,255,0.75); line-height: 1.55; }
+    .intro-item-text strong { color: var(--white); font-weight: 700; }
+    .intro-time {
+      text-align: center; font-size: 11px; color: rgba(255,255,255,0.3);
+      letter-spacing: 0.06em; margin-bottom: 1.25rem; text-transform: uppercase;
+    }
+
+    /* ─── DOWNLOAD SECTION ─── */
+    .download-section {
+      background: var(--white); border: 1px solid var(--border-bege);
+      border-radius: var(--r-lg); padding: 1.25rem 1.5rem;
+      margin-bottom: 0.75rem; text-align: center;
+    }
+    .download-title {
+      font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+      text-transform: uppercase; color: var(--text-muted);
+      margin-bottom: 0.85rem;
+    }
+    .download-buttons { display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn-download {
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      background: var(--navy); color: rgba(255,255,255,0.85);
+      border: none; border-radius: var(--r-sm);
+      padding: 0.8rem 1rem; font-size: 12px; font-weight: 700;
+      font-family: 'Catamaran', sans-serif; letter-spacing: 0.07em;
+      text-transform: uppercase; cursor: pointer;
+      transition: background 0.15s, transform 0.1s; min-width: 0;
+    }
+    .btn-download:hover { background: #1a2548; }
+    .btn-download:active { transform: scale(0.98); }
+    .btn-download-gold {
+      background: var(--champagne); color: var(--navy-deep);
+    }
+    .btn-download-gold:hover { background: var(--champagne-light); }
+
+
+    /* ─── TRANSITION NOTE ─── */
+    .transition-note {
+      background: rgba(201,168,118,0.1); border: 1px solid rgba(201,168,118,0.3);
+      border-radius: var(--r-md); padding: 1rem 1.25rem; margin-bottom: 0.75rem;
+      display: flex; gap: 10px; align-items: flex-start;
+    }
+    .transition-note-icon { flex-shrink: 0; margin-top: 2px; }
+    .transition-note-text { font-size: 13px; color: var(--champagne); line-height: 1.65; font-family: 'Merriweather', serif; font-style: italic; }
+    .tag-suggestion { background: rgba(201,168,118,0.12); color: var(--champagne); border: 1px dashed rgba(201,168,118,0.4); }
+
+    /* ─── RADIO OPTIONS ─── */
+    .radio-options { display: flex; flex-direction: column; gap: 8px; margin-top: 0.25rem; }
+    .radio-opt {
+      display: flex; align-items: center; gap: 12px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,118,0.22);
+      border-radius: var(--r-sm); padding: 0.85rem 1rem;
+      cursor: pointer; transition: background 0.15s, border-color 0.15s;
+    }
+    .radio-opt:hover { background: rgba(201,168,118,0.08); border-color: rgba(201,168,118,0.4); }
+    .radio-opt.selected { background: rgba(201,168,118,0.15); border-color: var(--champagne); }
+    .radio-opt input[type="radio"] { display: none; }
+    .radio-letter {
+      width: 22px; height: 22px; flex-shrink: 0;
+      border: 1.5px solid rgba(201,168,118,0.4); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; color: var(--champagne);
+      letter-spacing: 0; font-family: 'Catamaran', sans-serif;
+    }
+    .radio-opt.selected .radio-letter { background: var(--champagne); color: var(--navy-deep); border-color: var(--champagne); }
+    .radio-label { font-size: 14px; color: rgba(255,255,255,0.85); font-family: 'Catamaran', sans-serif; }
+
+    /* ─── CURRENCY PICKER ─── */
+    .currency-wrap { display: flex; flex-direction: column; gap: 10px; margin-top: 0.25rem; }
+    .currency-moeda-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .moeda-btn {
+      flex: 1; min-width: 60px;
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,118,0.22);
+      border-radius: var(--r-sm); padding: 0.65rem 0.5rem;
+      font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.7);
+      font-family: 'Catamaran', sans-serif; text-align: center;
+      cursor: pointer; transition: background 0.15s, border-color 0.15s;
+    }
+    .moeda-btn:hover { background: rgba(201,168,118,0.08); }
+    .moeda-btn.active { background: rgba(201,168,118,0.18); border-color: var(--champagne); color: var(--champagne); }
+    .currency-faixas { display: flex; flex-direction: column; gap: 7px; }
+    .faixa-btn {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(201,168,118,0.22);
+      border-radius: var(--r-sm); padding: 0.8rem 1rem;
+      font-size: 14px; color: rgba(255,255,255,0.8);
+      font-family: 'Catamaran', sans-serif; text-align: left;
+      cursor: pointer; transition: background 0.15s, border-color 0.15s;
+      display: flex; align-items: center; gap: 10px;
+    }
+    .faixa-btn:hover { background: rgba(201,168,118,0.08); border-color: rgba(201,168,118,0.4); }
+    .faixa-btn.selected { background: rgba(201,168,118,0.15); border-color: var(--champagne); }
+    .faixa-letter {
+      width: 22px; height: 22px; flex-shrink: 0;
+      border: 1.5px solid rgba(201,168,118,0.4); border-radius: 4px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; color: var(--champagne);
+    }
+    .faixa-btn.selected .faixa-letter { background: var(--champagne); color: var(--navy-deep); border-color: var(--champagne); }
+
+    /* ─── CURRENT ANSWER PREVIEW ─── */
+    .prev-answer {
+      background: rgba(201,168,118,0.1);
+      border: 1px solid rgba(201,168,118,0.2);
+      border-radius: var(--r-sm);
+      padding: 0.6rem 0.9rem;
+      font-size: 12px; color: rgba(255,255,255,0.55);
+      font-style: italic; margin-bottom: 0.9rem;
+      display: flex; align-items: flex-start; gap: 6px;
+    }
+    .prev-answer span { font-size: 9px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--champagne); display: block; margin-bottom: 2px; white-space: nowrap; }
+
+    /* ─── BUTTONS ─── */
+    .actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+    .btn-primary {
+      display: inline-flex; align-items: center; gap: 8px;
+      background: var(--champagne); color: var(--navy-deep);
+      border: none; border-radius: var(--r-sm);
+      padding: 0.85rem 1.75rem;
+      font-size: 12px; font-weight: 700; font-family: 'Catamaran', sans-serif;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.15s, transform 0.1s;
+      flex: 1; justify-content: center;
+    }
+    .btn-primary:hover { background: var(--champagne-light); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-back {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: transparent; color: rgba(201,168,118,0.6);
+      border: 1px solid rgba(201,168,118,0.18);
+      border-radius: var(--r-sm); padding: 0.85rem 1rem;
+      font-size: 11px; font-weight: 700; font-family: 'Catamaran', sans-serif;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      cursor: pointer; transition: color 0.15s, border-color 0.15s;
+      white-space: nowrap;
+    }
+    .btn-back:hover { color: var(--champagne); border-color: rgba(201,168,118,0.35); }
+
+    .btn-skip {
+      background: transparent; color: rgba(255,255,255,0.25);
+      border: none; padding: 0.5rem 0;
+      font-size: 11px; font-family: 'Catamaran', sans-serif;
+      letter-spacing: 0.06em; text-transform: uppercase;
+      cursor: pointer; width: 100%; text-align: center;
+      margin-top: 0.25rem;
+      transition: color 0.15s;
+    }
+    .btn-skip:hover { color: rgba(255,255,255,0.45); }
+
+    .optional-badge {
+      font-size: 9px; background: rgba(201,168,118,0.12); color: var(--champagne);
+      border-radius: 2px; padding: 2px 6px; margin-left: 6px;
+      vertical-align: middle; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
+    }
+
+    /* ─── TRANSITION SCREEN ─── */
+    .transition-screen {
+      background: var(--navy);
+      border-radius: var(--r-lg); overflow: hidden;
+      animation: slideUp 0.4s ease;
+    }
+    .transition-top {
+      background: var(--navy-deep);
+      padding: 2.5rem 1.75rem 2rem; text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .transition-top::before {
+      content: ''; position: absolute;
+      top: 50%; left: 50%; transform: translate(-50%,-50%);
+      width: 300px; height: 300px; border-radius: 50%;
+      border: 1px solid rgba(201,168,118,0.08); pointer-events: none;
+    }
+    .transition-icon {
+      width: 52px; height: 52px;
+      border: 1.5px solid var(--champagne); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.25rem; position: relative;
+    }
+    .transition-pulse {
+      position: absolute; inset: -8px;
+      border: 1px solid rgba(201,168,118,0.2); border-radius: 50%;
+      animation: pulseRing 2s ease-out infinite;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.85); opacity: 1; }
+      100% { transform: scale(1.2); opacity: 0; }
+    }
+    .transition-eyebrow {
+      font-size: 9px; font-weight: 700; letter-spacing: 0.14em;
+      text-transform: uppercase; color: var(--champagne); margin-bottom: 0.5rem;
+    }
+    .transition-title {
+      font-weight: 800; font-size: clamp(1.2rem, 4vw, 1.5rem);
+      color: var(--white); text-transform: uppercase; letter-spacing: 0.02em;
+      line-height: 1.2; margin-bottom: 0.75rem;
+    }
+    .transition-title em { color: var(--champagne); font-style: normal; }
+    .transition-body {
+      font-family: 'Merriweather', serif; font-style: italic;
+      font-size: 13px; color: rgba(255,255,255,0.5); line-height: 1.75;
+      max-width: 380px; margin: 0 auto;
+    }
+    .transition-bottom { padding: 1.75rem; }
+    .transition-checks { margin-bottom: 1.5rem; }
+    .t-check {
+      display: flex; align-items: center; gap: 10px;
+      padding: 0.6rem 0;
+      border-bottom: 1px solid var(--border-gold);
+    }
+    .t-check:last-child { border-bottom: none; }
+    .t-check-icon {
+      width: 18px; height: 18px; flex-shrink: 0;
+      background: rgba(201,168,118,0.15); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .t-check-text { font-size: 12px; color: rgba(255,255,255,0.6); }
+    .t-check-text strong { color: rgba(255,255,255,0.88); font-weight: 700; }
+
+    /* ─── LOADING ─── */
+    .loading-state {
+      background: var(--navy); border-radius: var(--r-lg);
+      padding: 4rem 2rem; text-align: center;
+    }
+    .dots { display: flex; gap: 8px; justify-content: center; margin-bottom: 1.5rem; }
+    .dot { width: 8px; height: 8px; background: var(--champagne); border-radius: 50%; animation: bounce 1.2s ease-in-out infinite; }
+    .dot:nth-child(2) { animation-delay: 0.2s; }
+    .dot:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes bounce { 0%,80%,100%{transform:scale(0.6);opacity:0.3} 40%{transform:scale(1);opacity:1} }
+    .loading-eyebrow { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--champagne); margin-bottom: 0.4rem; }
+    .loading-title { font-weight: 800; font-size: 1.25rem; color: var(--white); text-transform: uppercase; letter-spacing: 0.03em; }
+    .loading-sub { font-family: 'Merriweather', serif; font-style: italic; font-size: 12px; color: rgba(255,255,255,0.3); margin-top: 0.5rem; line-height: 1.7; }
+
+    /* ─── RESULT ─── */
+    .result-header {
+      background: var(--navy-deep); border-radius: var(--r-lg);
+      padding: 2rem 1.5rem; margin-bottom: 1rem;
+      position: relative; overflow: hidden;
+      animation: slideUp 0.4s ease;
+    }
+    .result-header::after {
+      content: ''; position: absolute; bottom: -60px; right: -60px;
+      width: 200px; height: 200px;
+      border: 1px solid rgba(201,168,118,0.1); border-radius: 50%;
+    }
+    .result-eyebrow { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--champagne); margin-bottom: 0.4rem; }
+    .result-cargo { font-weight: 800; font-size: clamp(1.4rem, 5vw, 2rem); color: var(--white); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.1; margin-bottom: 1.1rem; }
+    .var-chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .var-chip {
+      background: rgba(201,168,118,0.1); border: 1px solid rgba(201,168,118,0.25);
+      border-radius: 2px; padding: 4px 10px;
+      font-size: 10px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; color: var(--champagne);
+    }
+
+    .result-section {
+      background: var(--white); border: 1px solid var(--border-bege);
+      border-radius: var(--r-lg); padding: 1.25rem; margin-bottom: 0.75rem;
+    }
+    .result-section.dark { background: var(--navy); border-color: var(--border-gold); }
+
+    .section-label { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--champagne); margin-bottom: 0.85rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; }
+    .tag { border-radius: 2px; padding: 4px 10px; font-size: 10px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+    .tag-navy   { background: var(--navy); color: var(--champagne); }
+    .tag-bege   { background: var(--bege); color: var(--brown); }
+    .tag-brown  { background: rgba(115,69,43,0.1); color: var(--brown); }
+    .tag-dark   { background: rgba(255,255,255,0.07); color: rgba(255,255,255,0.65); border: 1px solid rgba(255,255,255,0.1); }
+    .sub-label  { font-size: 9px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--brown); margin: 0.85rem 0 0.5rem; }
+    .sub-label.light { color: var(--champagne); }
+
+    .where-row { padding: 0.75rem 0; border-bottom: 1px solid var(--border-bege); }
+    .where-row:last-child { border-bottom: none; padding-bottom: 0; }
+    .where-key { font-size: 9px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--champagne); margin-bottom: 3px; }
+    .where-val { font-size: 13px; color: var(--navy); line-height: 1.6; }
+
+    .alert-item {
+      display: flex; gap: 10px; align-items: flex-start;
+      border-left: 2px solid var(--champagne);
+      padding: 0.7rem 0.9rem; margin-bottom: 0.5rem;
+      background: var(--bege); border-radius: 0 var(--r-sm) var(--r-sm) 0;
+    }
+    .alert-text { font-size: 13px; color: var(--brown); line-height: 1.6; }
+    .direction-text { font-family: 'Merriweather', serif; font-style: italic; font-size: 14px; color: rgba(255,255,255,0.72); line-height: 1.85; }
+
+    /* ─── CTA ─── */
+    .cta-section {
+      background: var(--navy-deep); border-radius: var(--r-lg);
+      padding: 2.75rem 1.5rem; text-align: center; margin-top: 1.5rem;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before { content:''; position:absolute; top:50%;left:50%;transform:translate(-50%,-50%); width:400px;height:400px;border-radius:50%;border:1px solid rgba(201,168,118,0.06);pointer-events:none; }
+    .cta-section::after  { content:''; position:absolute; top:50%;left:50%;transform:translate(-50%,-50%); width:240px;height:240px;border-radius:50%;border:1px solid rgba(201,168,118,0.09);pointer-events:none; }
+    .cta-inner { position: relative; }
+    .cta-eyebrow { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--champagne); margin-bottom: 0.75rem; }
+    .cta-section h2 { font-weight: 800; font-size: clamp(1.2rem,4vw,1.6rem); color: var(--white); text-transform: uppercase; letter-spacing: 0.02em; line-height: 1.2; margin-bottom: 0.6rem; }
+    .cta-section h2 em { color: var(--champagne); font-style: normal; }
+    .cta-quote { font-family: 'Merriweather', serif; font-style: italic; font-size: 12px; color: rgba(255,255,255,0.32); margin-bottom: 1.75rem; line-height: 1.75; }
+    .btn-cta {
+      display: inline-flex; align-items: center; gap: 10px;
+      background: var(--champagne); color: var(--navy-deep);
+      border: none; border-radius: var(--r-sm);
+      padding: 1rem 2rem; font-size: 12px; font-weight: 800;
+      font-family: 'Catamaran', sans-serif;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      cursor: pointer; transition: background 0.15s, transform 0.1s; width: 100%; justify-content: center;
+    }
+    .btn-cta:hover { background: var(--champagne-light); }
+    .btn-cta:active { transform: scale(0.98); }
+
+    /* ─── FOOTER ─── */
+    .site-footer { background: var(--navy-deep); border-top: 1px solid var(--border-gold); padding: 1.75rem 1.5rem; text-align: center; }
+    .footer-name { font-weight: 700; font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--champagne); margin-bottom: 3px; }
+    .footer-sub { font-size: 9px; letter-spacing: 0.07em; color: rgba(255,255,255,0.2); }
+  </style>
+</head>
+<body>
+
+  <header class="site-header">
+    <a class="logo" href="#">
+      <div class="logo-mark">t</div>
+      <div>
+        <span class="logo-name">Turney Academy</span>
+        <span class="logo-sub">Carreira Internacional</span>
+      </div>
+    </a>
+    <span class="header-right">Diagnóstico gratuito</span>
+  </header>
+
+  <section class="hero">
+    <div class="hero-ring" style="width:560px;height:560px;"></div>
+    <div class="hero-ring" style="width:320px;height:320px;"></div>
+    <div class="hero-inner">
+      <p class="hero-eyebrow">LinkedIn Estratégico · Método Turney</p>
+      <h1>Diagnóstico de<em>Palavras-chave</em></h1>
+      <p class="hero-quote">"Não oferecemos atalhos.<br>Oferecemos clareza, estratégia e ação."</p>
+      <div class="hero-stats">
+        <div class="hero-stat"><strong>+5.000</strong><span>Alunos</span></div>
+        <div class="hero-stat"><strong>+1.000</strong><span>Aprovados</span></div>
+        <div class="hero-stat"><strong>+25</strong><span>Países</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="game-wrap">
+      <div id="app"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-name">Turney Academy</div>
+    <div class="footer-sub">Clareza · Estratégia · Ação · &copy; 2026</div>
+  </footer>
+
+  <script>
+    const WHATSAPP_NUMBER = "554891782423";
+    const SHEET_WEBHOOK   = "https://script.google.com/macros/s/AKfycbwHfd6VLECgnnOoeRvdq05zsRDYTfDwB39hnfkHOf9YUS9rF3Da1nNg00q2y_D1ZinZ/exec";
+
+    const STAGES = ["Contexto", "Histórico", "Diferenciais", "Seus dados"];
+
+    // Questions 0-4 = lead capture (FIRST); 5-14 = diagnóstico
+    const LEAD_START = 0;
+    const DIAG_START = 5;
+
+    const QUESTIONS = [
+      // ── LEAD CAPTURE (aparecem primeiro) ──────────────────────
+      { id:0,  stage:3, type:"currency", text:"Qual é a sua faixa salarial desejada?",
+        tip:"Informe a moeda (R$, €, £, US$) e selecione a faixa. Isso calibra o diagnóstico para o patamar correto de vagas." },
+      { id:1,  stage:3, type:"text",     text:"Qual é o seu nome completo?",
+        tip:"Para personalizar o diagnóstico.",                                                                                  ph:"Ex: Ana Paula Silva" },
+      { id:2,  stage:3, type:"email",    text:"Qual é o seu melhor e-mail?",
+        tip:"Para enviarmos seu diagnóstico completo.",                                                                          ph:"Ex: ana@email.com" },
+      { id:3,  stage:3, type:"tel",      text:"WhatsApp com DDD?",
+        tip:"Para o nosso time entrar em contato.",                                                                              ph:"Ex: 11 99999-0000" },
+      { id:4,  stage:3, type:"radio",    text:"Qual é a sua renda atual?",
+        tip:"Usada apenas para personalização estratégica do diagnóstico.",
+        options:["Até R$3.000","R$3.001–R$5.000","R$5.001–R$8.000","R$8.001–R$12.000","R$12.001–R$18.000","Acima de R$18.000"] },
+      // ── DIAGNÓSTICO ───────────────────────────────────────────
+      { id:5,  stage:0, type:"textarea", text:"Qual é o cargo que você quer conquistar nos próximos meses?",
+        tip:"O cargo-alvo define quais palavras-chave são prioridade no seu LinkedIn.",                                          ph:"Ex: Customer Success Manager, UX Designer, Analista de Dados..." },
+      { id:6,  stage:0, type:"radio",    text:"Você busca atuação remota, internacional, no Brasil ou uma combinação?",
+        tip:"Isso define se vamos incluir nomenclaturas em inglês e termos de mercado global.",
+        options:["Remoto Nacional","Remoto Internacional","Presencial no Brasil","Híbrido no Brasil","Híbrido Internacional"] },
+      { id:7,  stage:0, type:"textarea", text:"Em quais áreas, setores ou tipos de empresa você quer atuar?",
+        tip:"Cada setor tem vocabulário próprio. Recrutadores buscam termos específicos. Vamos mapear os seus.",               ph:"Ex: Startups de tecnologia, fintechs, empresas SaaS B2B..." },
+      { id:8,  stage:0, type:"textarea", text:"Hoje, o que você faz profissionalmente?",
+        tip:"Queremos entender de onde você parte para traçar o melhor caminho de posicionamento.",                            ph:"Ex: Sou analista de marketing em uma agência, cuido de redes sociais e campanhas..." },
+      { id:9,  stage:1, type:"textarea", text:"Quais foram seus 2 ou 3 trabalhos ou experiências mais relevantes até aqui?",
+        tip:"Não precisa ser o mais recente. O mais relevante para onde você quer chegar.",                                   ph:"Ex: 3 anos como coordenadora de projetos numa construtora, depois fui para uma startup de EdTech..." },
+      { id:10, stage:1, type:"textarea", text:"Em cada uma dessas experiências, quais eram suas principais responsabilidades?",
+        tip:"Quanto mais específico, mais preciso o diagnóstico. Detalhes fazem toda a diferença.",                          ph:"Ex: Gerenciava equipe de 5 pessoas, planejava sprints, coordenava entregas com o time de produto..." },
+      { id:11, stage:1, type:"textarea", text:"Que resultados ou conquistas você teve nessas experiências?",
+        tip:"Números concretos são ouro para recrutadores internacionais. Cite dados sempre que possível.",                   ph:"Ex: Reduzi o churn em 18%, lancei 3 produtos do zero, aumentei tráfego orgânico em 40%..." },
+      { id:12, stage:1, type:"textarea", text:"Quais ferramentas, plataformas ou metodologias você já usou?",
+        tip:"Ferramentas são palavras-chave técnicas que filtros de ATS e recrutadores buscam diretamente.",                  ph:"Ex: Jira, Notion, Google Analytics, Scrum, Figma, HubSpot, Python, SQL..." },
+      { id:13, stage:2, type:"textarea", text:"Quais habilidades você mais desenvolveu ao longo da sua trajetória?",
+        tip:"Pense tanto em hard skills quanto em competências que atravessam diferentes funções.",                           ph:"Ex: Comunicação estratégica, gestão de stakeholders, análise de dados, liderança remota..." },
+      { id:14, stage:2, type:"textarea", text:"Você tem certificações, idiomas ou formações que fortalecem seu posicionamento?",
+        tip:"Certificações e idiomas são filtros diretos em buscas de recrutadores internacionais.",                          ph:"Ex: MBA em Gestão, certificação Google Ads, inglês avançado, espanhol intermediário..." },
+      { id:15, stage:2, type:"textarea", text:"Quais atividades você faz bem e quer continuar fazendo no próximo cargo?",
+        tip:"Esse é o seu ponto de ancoragem. O que você quer preservar e ampliar na próxima etapa.",                        ph:"Ex: Adoro facilitar workshops, criar estratégias de conteúdo, analisar dados para tomar decisões..." },
+    ];
+
+    // State
+    let state = {
+      currentQ: 0,
+      answers: {},
+      showIntro: true,
+      showTransition: false,
+      loading: false,
+      result: null,
+    };
+
+    function $(id) { return document.getElementById(id); }
+    function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+    // ─── RENDER ────────────────────────────────────────────────
+    function render() {
+      const el = $('app');
+      if (!el) return;
+
+      if (state.showIntro) {
+        el.innerHTML = renderIntro();
+        return; // no scrollTop on first load
+      }
+      if (state.loading)       { el.innerHTML = renderLoading();    scrollTop(); return; }
+      if (state.result) {
+        if (state.result._error) {
+          el.innerHTML = `<div class="loading-state">
+            <div class="loading-eyebrow" style="color:#E07070;margin-bottom:0.5rem;">Erro ao gerar diagnóstico</div>
+            <div class="loading-title" style="font-size:0.95rem;color:#fff;text-transform:none;font-weight:700;margin-bottom:1.25rem;">Algo deu errado. Tente novamente.</div>
+            <button class="btn-primary" style="width:100%;justify-content:center;" onclick="state.result=null;state.loading=false;state.currentQ=QUESTIONS.length-1;render()">
+              Tentar novamente
+            </button>
+          </div>`;
+          scrollTop();
+        } else {
+          el.innerHTML = renderResult(state.result);
+          scrollTop();
+          attachResultEvents();
+        }
+        return;
+      }
+      if (state.showTransition){ el.innerHTML = renderTransition(); scrollTop(); return; }
+
+      el.innerHTML = renderQuestion();
+      scrollTop();
+      attachQuestionEvents();
+    }
+
+    function scrollTop() { const el = document.querySelector('.game-wrap'); if (el) { const top = el.getBoundingClientRect().top + window.scrollY - 70; window.scrollTo({ top: Math.max(0, top), behavior:'smooth' }); } }
+
+    // ─── QUESTION ──────────────────────────────────────────────
+    // ─── INTRO SCREEN ──────────────────────────────────────────
+    function renderIntro() {
+      return `
+        <div class="intro-card">
+          <div class="intro-top">
+            <div class="intro-icon">
+              <div class="intro-pulse"></div>
+              <span style="font-family:'Catamaran',sans-serif;font-weight:800;font-size:22px;color:#C9A876;line-height:1;letter-spacing:-1px;">t</span>
+            </div>
+            <div class="intro-eyebrow">Diagnóstico Gratuito · Turney Academy</div>
+            <div class="intro-title">Descubra as palavras-chave que fazem você<br><em>ser encontrado</em></div>
+            <p class="intro-subtitle">Profissionais invisíveis no LinkedIn perdem vagas todos os dias. Em menos de 5 minutos, vamos mapear o que está faltando no seu perfil.</p>
+          </div>
+          <div class="intro-bottom">
+            <div class="intro-items">
+              <div class="intro-item">
+                <div class="intro-item-icon">
+                  <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 5.5l2.5 2.5L9 3" stroke="#C9A876" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <span class="intro-item-text"><strong>Palavras-chave estratégicas</strong> para aparecer nas buscas de recrutadores internacionais</span>
+              </div>
+              <div class="intro-item">
+                <div class="intro-item-icon">
+                  <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 5.5l2.5 2.5L9 3" stroke="#C9A876" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <span class="intro-item-text"><strong>Headline e About prontos</strong> para atrair recrutadores e parar de ser ignorado</span>
+              </div>
+              <div class="intro-item">
+                <div class="intro-item-icon">
+                  <svg width="11" height="11" viewBox="0 0 11 11" fill="none"><path d="M2 5.5l2.5 2.5L9 3" stroke="#C9A876" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                </div>
+                <span class="intro-item-text"><strong>Diagnóstico para download</strong> para você aplicar ou enviar ao nosso time</span>
+              </div>
+            </div>
+            <div class="intro-time">Leva menos de 5 minutos · 100% gratuito</div>
+            <button class="btn-primary" style="width:100%;justify-content:center;font-size:13px;padding:1rem;" onclick="startDiagnostico()">
+              Iniciar diagnóstico
+              <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M2 7h10M7.5 3l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function startDiagnostico() {
+      state.showIntro = false;
+      render();
+    }
+
+    function renderQuestion() {
+      const q   = QUESTIONS[state.currentQ];
+      const pct = Math.round(((state.currentQ) / QUESTIONS.length) * 100);
+      const isLast = state.currentQ === QUESTIONS.length - 1;
+      const opt = q.optional ? `<span class="optional-badge">Opcional</span>` : '';
+      const prev = state.answers[state.currentQ];
+      const prevHtml = prev ? `
+        <div class="prev-answer">
+          <div style="flex:1"><span>Sua resposta anterior</span>${esc(prev)}</div>
+        </div>` : '';
+
+      let inputHtml = '';
+      if (q.type === 'textarea') {
+        inputHtml = `<textarea id="ans" placeholder="${q.ph}" rows="3">${esc(prev||'')}</textarea>`;
+      } else if (q.type === 'radio') {
+        const letters = 'ABCDEFG';
+        inputHtml = `<div class="radio-options" id="radio-group">` +
+          q.options.map((opt, i) => {
+            const sel = prev === opt ? ' selected' : '';
+            return `<div class="radio-opt${sel}" data-val="${esc(opt)}" onclick="selectRadio(this,'${q.id}')">
+              <div class="radio-letter">${letters[i]}</div>
+              <span class="radio-label">${esc(opt)}</span>
+            </div>`;
+          }).join('') + `</div><input type="hidden" id="ans" value="${esc(prev||'')}">`;
+      } else if (q.type === 'currency') {
+        const moedas = ['R$','€','£','US$'];
+        const prevObj = (() => { try { return JSON.parse(prev||'{}'); } catch(e){ return {}; } })();
+        const selMoeda = prevObj.moeda || '';
+        const selFaixa = prevObj.faixa || '';
+        const faixasPorMoeda = {
+          'R$': ['Até R$3.000','R$3.001–R$5.000','R$5.001–R$8.000','R$8.001–R$12.000','R$12.001–R$18.000','Acima de R$18.000'],
+          '€':  ['€500–€1.000','€1.001–€1.500','€1.501–€2.500','€2.501–€3.500','€3.501–€4.500','Acima de €4.500'],
+          '£':  ['£500–£1.000','£1.001–£1.500','£1.501–£2.500','£2.501–£3.500','£3.501–£4.500','Acima de £4.500'],
+          'US$': ['US$500–US$1.000','US$1.001–US$2.000','US$2.001–US$3.500','US$3.501–US$5.000','US$5.001–US$7.000','Acima de US$7.000'],
+        };
+        const activeFaixas = selMoeda ? faixasPorMoeda[selMoeda] : [];
+        const letters = 'ABCDEF';
+        inputHtml = `<div class="currency-wrap">
+          <div class="currency-moeda-row">` +
+            moedas.map(m => `<button type="button" class="moeda-btn${m===selMoeda?' active':''}" onclick="selectMoeda('${m}')">${m}</button>`).join('') +
+          `</div>
+          <div class="currency-faixas" id="faixas-wrap">` +
+            (activeFaixas.length ? activeFaixas.map((f,i) => {
+              const sel = selFaixa === f ? ' selected' : '';
+              return `<button type="button" class="faixa-btn${sel}" onclick="selectFaixa('${esc(f)}')" data-faixa="${esc(f)}">
+                <span class="faixa-letter">${letters[i]}</span>${esc(f)}
+              </button>`;
+            }).join('') : `<p style="color:rgba(255,255,255,0.3);font-size:13px;padding:0.5rem 0;">Selecione a moeda acima para ver as faixas.</p>`) +
+          `</div>
+        </div>
+        <input type="hidden" id="ans" value="${esc(prev||'')}">`;
+      } else {
+        inputHtml = `<input id="ans" type="${q.type}" placeholder="${q.ph}" value="${esc(prev||'')}" autocomplete="off" />`;
+      }
+
+      const backBtn = state.currentQ > 0
+        ? `<button class="btn-back" onclick="goBack()">
+            <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M8 2L4 6l4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            Voltar
+          </button>`
+        : '';
+
+      return `
+        <div class="progress-bar-wrap">
+          <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          <span class="progress-label">${state.currentQ + 1}/${QUESTIONS.length}</span>
+        </div>
+
+        <div class="q-card">
+          <span class="q-stage-label">${STAGES[q.stage]}</span>
+          <div class="q-text">${q.text} ${opt}</div>
+          <div class="q-tip">
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><circle cx="6.5" cy="6.5" r="5.75" stroke="#C9A876" stroke-width="1.5"/><path d="M6.5 5.5v3.5" stroke="#C9A876" stroke-width="1.5" stroke-linecap="round"/><circle cx="6.5" cy="3.75" r="0.65" fill="#C9A876"/></svg>
+            <span class="q-tip-text">${q.tip}</span>
+          </div>
+          ${inputHtml}
+        </div>
+
+        <div class="actions">
+          ${backBtn}
+          <button class="btn-primary" id="btn-next">
+            ${isLast ? 'Gerar diagnóstico' : 'Avançar'}
+            <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M7.5 3l3.5 3.5L7.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+        </div>
+        ${q.optional ? `<button class="btn-skip" onclick="handleSkip()">Pular esta pergunta</button>` : ''}
+      `;
+    }
+
+    function attachQuestionEvents() {
+      const btn = $('btn-next');
+      if (btn) btn.addEventListener('click', handleNext);
+      const inp = $('ans');
+      if (inp) {
+        inp.addEventListener('keydown', e => {
+          if (e.key === 'Enter' && inp.tagName === 'INPUT') { e.preventDefault(); handleNext(); }
+        });
+        // Auto-resize textarea
+        if (inp.tagName === 'TEXTAREA') {
+          inp.addEventListener('input', () => {
+            inp.style.height = 'auto';
+            inp.style.height = Math.max(88, inp.scrollHeight) + 'px';
+          });
+        }
+        setTimeout(() => inp.focus(), 100);
+      }
+    }
+
+    // ─── TRANSITION SCREEN ─────────────────────────────────────
+    function renderTransition() {
+      const checks = [
+        { label: 'Dados registrados com sucesso', done: !!state.answers[1] },
+        { label: 'Faixa salarial mapeada', done: !!state.answers[0] },
+        { label: 'Diagnóstico pronto para iniciar', done: true },
+      ];
+      return `
+        <div class="transition-screen">
+          <div class="transition-top">
+            <div class="transition-icon">
+              <div class="transition-pulse"></div>
+              <svg width="22" height="22" viewBox="0 0 22 22" fill="none">
+                <path d="M11 2L13.5 8H20L14.5 12L16.5 18.5L11 15L5.5 18.5L7.5 12L2 8H8.5L11 2Z" stroke="#C9A876" stroke-width="1.5" stroke-linejoin="round"/>
+              </svg>
+            </div>
+            <div class="transition-eyebrow">Dados recebidos</div>
+            <div class="transition-title">Tudo certo,<br><em>${state.answers[1] ? esc(state.answers[1].split(' ')[0]) : 'vamos lá'}!</em></div>
+            <p class="transition-body">Agora vamos ao diagnóstico. Responda as próximas perguntas e vamos mapear as palavras-chave certas para o seu LinkedIn aparecer para recrutadores internacionais.</p>
+          </div>
+          <div class="transition-bottom">
+            <div class="transition-checks">
+              ${checks.map(c=>`
+                <div class="t-check">
+                  <div class="t-check-icon">
+                    <svg width="10" height="10" viewBox="0 0 10 10" fill="none"><path d="M2 5l2.5 2.5L8 3" stroke="#C9A876" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                  </div>
+                  <span class="t-check-text"><strong>${esc(c.label)}</strong></span>
+                </div>`).join('')}
+            </div>
+            <button class="btn-primary" onclick="startLeadCapture()">
+              Iniciar diagnóstico
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M2 6.5h9M7.5 3l3.5 3.5L7.5 10" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </button>
+            <button class="btn-skip" onclick="goBackFromTransition()">← Voltar e corrigir algo</button>
+          </div>
+        </div>`;
+    }
+
+    function startLeadCapture() {
+      state.showTransition = false;
+      state.currentQ = DIAG_START;
+      render();
+    }
+
+    function goBackFromTransition() {
+      state.showTransition = false;
+      state.currentQ = DIAG_START - 1;
+      render();
+    }
+
+    // ─── LOADING ───────────────────────────────────────────────
+    function renderLoading() {
+      return `
+        <div class="loading-state">
+          <div class="dots"><div class="dot"></div><div class="dot"></div><div class="dot"></div></div>
+          <div class="loading-eyebrow">Método Turney em ação</div>
+          <div class="loading-title">Gerando seu diagnóstico...</div>
+          <div class="loading-sub">Mapeando palavras-chave, habilidades transferíveis<br>e posicionamento para vagas internacionais.</div>
+        </div>`;
+    }
+
+    // ─── RESULT ────────────────────────────────────────────────
+    function renderResult(d) {
+      const tags = (arr, cls) => (arr||[]).map(t => {
+        // Items marked with ★ are suggestions — render with dashed style
+        const isSugestao = t.endsWith(' ★');
+        const label = isSugestao ? t.slice(0,-2) + ' ★' : t;
+        const tagCls = isSugestao ? cls + ' tag-suggestion' : cls;
+        return `<span class="tag ${tagCls}" title="${isSugestao?'Sugestão de mercado — adicione apenas se tiver experiência real':''}">${esc(label)}</span>`;
+      }).join('');
+      const alertas = d.alertas || [];
+      const ingles  = d.ingles  || [];
+      const remoto  = d.remoto  || [];
+
+      const transicaoHtml = d.isTransicao && d.notaTransicao ? `
+        <div class="transition-note">
+          <div class="transition-note-icon">
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
+              <path d="M8 1.5L14.5 13H1.5L8 1.5Z" stroke="#C9A876" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M8 6v4" stroke="#C9A876" stroke-width="1.5" stroke-linecap="round"/>
+              <circle cx="8" cy="11.5" r="0.75" fill="#C9A876"/>
+            </svg>
+          </div>
+          <span class="transition-note-text">${esc(d.notaTransicao)}</span>
+        </div>` : '';
+
+      const alertHtml = alertas.length ? `
+        <div class="result-section">
+          <div class="section-label">Alertas estratégicos</div>
+          ${alertas.map(a=>`<div class="alert-item"><svg width="13" height="13" viewBox="0 0 13 13" fill="none" style="flex-shrink:0;margin-top:1px;"><path d="M6.5 1.5L12 11H1L6.5 1.5Z" stroke="#C9A876" stroke-width="1.5" stroke-linejoin="round"/><path d="M6.5 5v3" stroke="#C9A876" stroke-width="1.5" stroke-linecap="round"/><circle cx="6.5" cy="9" r="0.5" fill="#C9A876"/></svg><div class="alert-text">${esc(a)}</div></div>`).join('')}
+        </div>` : '';
+
+      const intlHtml = (ingles.length||remoto.length) ? `
+        <div class="result-section dark">
+          <div class="section-label">Mercado remoto / internacional</div>
+          <div class="tags">${tags([...ingles,...remoto],'tag-dark')}</div>
+        </div>` : '';
+
+      return `
+        ${transicaoHtml}
+        <div class="result-header">
+          <div class="result-eyebrow">Cargo-alvo principal</div>
+          <div class="result-cargo">${esc(d.cargo_alvo||'—')}</div>
+          ${(d.variacoes||[]).length?`<div class="var-chips">${(d.variacoes||[]).map(v=>`<span class="var-chip">${esc(v)}</span>`).join('')}</div>`:''}
+        </div>
+
+        <div class="result-section">
+          <div class="section-label">Palavras-chave prioritárias</div>
+          <div class="tags">${tags(d.keywords,'tag-navy')}</div>
+          ${(d.hard_skills||[]).length?`<div class="sub-label">Hard skills</div><div class="tags">${tags(d.hard_skills,'tag-bege')}</div>`:''}
+          ${(d.ferramentas||[]).length?`<div class="sub-label">Ferramentas confirmadas</div><div class="tags">${tags(d.ferramentas,'tag-brown')}</div>`:d.isTransicao?`<div class="sub-label">Ferramentas</div><p style="font-size:13px;color:var(--text-muted);font-style:italic;margin-top:4px;">Nenhuma ferramenta da área foi identificada nas suas respostas. Isso é normal em transição — liste apenas o que você realmente usa.</p>`:''}
+        </div>
+
+        ${(d.transferiveis||[]).length?`
+        <div class="result-section">
+          <div class="section-label">Habilidades transferíveis</div>
+          <div class="tags">${tags(d.transferiveis,'tag-bege')}</div>
+        </div>`:''}
+
+        ${intlHtml}
+
+        <div class="result-section">
+          <div class="section-label">Onde aplicar no LinkedIn</div>
+          <div class="where-row"><div class="where-key">Headline</div><div class="where-val">${esc(d.headline||'')}</div></div>
+          <div class="where-row"><div class="where-key">Sobre</div><div class="where-val">${esc(d.sobre||'')}</div></div>
+          <div class="where-row"><div class="where-key">Experiências</div><div class="where-val">${esc(d.experiencias||'')}</div></div>
+          <div class="where-row"><div class="where-key">Skills</div><div class="where-val">${esc(d.skills||'')}</div></div>
+        </div>
+
+        ${alertHtml}
+
+        <div class="result-section dark">
+          <div class="section-label">Direcionamento estratégico</div>
+          <p class="direction-text">${esc(d.direcao||'')}</p>
+        </div>
+
+        <div class="download-section">
+          <div class="download-title">Baixe e envie para a Turney Academy</div>
+          <div class="download-buttons">
+            <button class="btn-download" id="btn-dl-respostas">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Baixar minhas respostas
+            </button>
+            <button class="btn-download btn-download-gold" id="btn-dl-diagnostico">
+              <svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M8 2v8M5 7l3 3 3-3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M2 12h12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+              Baixar diagnóstico completo
+            </button>
+          </div>
+        </div>
+
+        <div class="cta-section">
+          <div class="cta-inner">
+            <div class="cta-eyebrow">Próximo passo · Método Turney</div>
+            <h2>Agora vamos construir<br>seu <em>LinkedIn estratégico</em></h2>
+            <p class="cta-quote">"Não oferecemos atalhos. Oferecemos clareza, estratégia e ação."</p>
+            <button class="btn-cta" id="btn-whatsapp">
+              <svg width="16" height="16" viewBox="0 0 18 18" fill="none"><path d="M9 1.5C4.86 1.5 1.5 4.86 1.5 9c0 1.35.37 2.62 1.01 3.71L1.5 16.5l3.94-1C6.47 16.13 7.7 16.5 9 16.5c4.14 0 7.5-3.36 7.5-7.5S13.14 1.5 9 1.5z" fill="#25D366"/><path d="M6.75 6c-.18-.45-.45-.45-.63-.45h-.54c-.18 0-.45.09-.72.36-.27.27-.9.9-.9 2.16s.9 2.52 1.02 2.7c.12.18 1.74 2.7 4.26 3.69C11.43 15 11.79 14.85 12.21 14.85c.45 0 1.35-.54 1.53-1.08.18-.54.18-.99.09-1.08-.09-.09-.27-.18-.54-.27-.27-.09-1.62-.81-1.89-.9-.27-.09-.45-.09-.63.09-.18.27-.72.9-.9 1.08-.18.18-.36.18-.63.09-.27-.09-1.17-.45-2.25-1.44-.81-.72-1.35-1.62-1.53-1.89-.18-.27 0-.45.09-.63.09-.09.27-.27.36-.45.09-.18.18-.27.18-.45 0-.18-.45-1.35-.63-1.8z" fill="white"/></svg>
+              Quero construir meu perfil magnético
+            </button>
+          </div>
+        </div>`;
+    }
+
+    function attachResultEvents() {
+      const btn = $('btn-whatsapp');
+      if (btn) btn.addEventListener('click', openWhatsApp);
+      const dlR = $('btn-dl-respostas');
+      if (dlR) dlR.addEventListener('click', downloadRespostas);
+      const dlD = $('btn-dl-diagnostico');
+      if (dlD) dlD.addEventListener('click', downloadDiagnostico);
+    }
+
+    // ─── PDF GENERATION ───────────────────────────────────────
+    function buildPDFHtml(title, sections) {
+      const nome = state.answers[1] || 'Profissional';
+      const data = new Date().toLocaleDateString('pt-BR');
+      return `<!DOCTYPE html><html><head><meta charset="UTF-8">
+      <style>
+        @import url('https://fonts.googleapis.com/css2?family=Catamaran:wght@400;700;800&family=Merriweather:ital,wght@1,400&display=swap');
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Catamaran', sans-serif; background: #FAF7F0; color: #0E152F; }
+        .cover { background: #060A1F; padding: 48px 40px; margin-bottom: 32px; }
+        .cover-label { font-size: 10px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C9A876; margin-bottom: 8px; }
+        .cover-title { font-size: 28px; font-weight: 800; color: #fff; text-transform: uppercase; letter-spacing: 0.02em; margin-bottom: 4px; }
+        .cover-title span { color: #C9A876; }
+        .cover-meta { font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 16px; }
+        .logo-row { display: flex; align-items: center; gap: 8px; margin-bottom: 32px; }
+        .logo-mark { width: 28px; height: 28px; border: 1.5px solid #C9A876; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 13px; color: #C9A876; }
+        .logo-name { font-weight: 700; font-size: 11px; color: #fff; letter-spacing: 0.1em; text-transform: uppercase; }
+        .section { margin: 0 40px 24px; background: #fff; border: 1px solid rgba(14,21,47,0.12); border-radius: 10px; padding: 20px 24px; page-break-inside: avoid; }
+        .section-label { font-size: 9px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: #C9A876; margin-bottom: 10px; }
+        .section-content { font-size: 14px; color: #0E152F; line-height: 1.7; white-space: pre-wrap; }
+        .tag-row { display: flex; flex-wrap: wrap; gap: 6px; }
+        .tag { background: #0E152F; color: #C9A876; border-radius: 2px; padding: 4px 10px; font-size: 11px; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase; }
+        .footer { margin: 32px 40px 0; padding-top: 16px; border-top: 1px solid rgba(14,21,47,0.12); font-size: 11px; color: #8A7E6E; text-align: center; }
+        @media print { body { background: white; } }
+      </style></head><body>
+      <div class="cover">
+        <div class="logo-row"><div class="logo-mark">t</div><span class="logo-name">Turney Academy</span></div>
+        <div class="cover-label">${title}</div>
+        <div class="cover-title">${nome.split(' ')[0]}<span>'s</span><br>LinkedIn</div>
+        <div class="cover-meta">Gerado em ${data} · Turney Academy · Clareza, Estratégia e Ação</div>
+      </div>
+      ${sections}
+      <div class="footer">Turney Academy · turney.academy · Clareza · Estratégia · Ação</div>
+      </body></html>`;
+    }
+
+    function triggerPrint(html, filename) {
+      const win = window.open('', '_blank');
+      win.document.write(html);
+      win.document.close();
+      win.focus();
+      setTimeout(() => { win.print(); }, 800);
+    }
+
+    function downloadRespostas() {
+      const qLabels = QUESTIONS.map(q => q.text);
+      const sections = QUESTIONS.map((q, i) => {
+        const ans = state.answers[i];
+        if (!ans) return '';
+        return `<div class="section">
+          <div class="section-label">${q.text}</div>
+          <div class="section-content">${ans}</div>
+        </div>`;
+      }).join('');
+      const html = buildPDFHtml('Minhas Respostas · Diagnóstico LinkedIn', sections);
+      triggerPrint(html, 'turney-respostas.pdf');
+    }
+
+    function downloadDiagnostico() {
+      if (!state.result) return;
+      const d = state.result;
+      const makeTagRow = (arr) => arr && arr.length
+        ? `<div class="tag-row">${arr.map(t=>`<span class="tag">${t}</span>`).join('')}</div>`
+        : '';
+      const sections = [
+        `<div class="section"><div class="section-label">Cargo-alvo principal</div><div class="section-content" style="font-size:22px;font-weight:800;text-transform:uppercase;">${d.cargo_alvo||''}</div></div>`,
+        `<div class="section"><div class="section-label">Variações estratégicas de cargo</div>${makeTagRow(d.variacoes)}</div>`,
+        `<div class="section"><div class="section-label">Palavras-chave prioritárias</div>${makeTagRow(d.keywords)}</div>`,
+        `<div class="section"><div class="section-label">Hard skills</div>${makeTagRow(d.hard_skills)}</div>`,
+        `<div class="section"><div class="section-label">Ferramentas e plataformas</div>${makeTagRow(d.ferramentas)}</div>`,
+        `<div class="section"><div class="section-label">Habilidades transferíveis</div>${makeTagRow(d.transferiveis)}</div>`,
+        d.ingles&&d.ingles.length?`<div class="section"><div class="section-label">Termos internacionais</div>${makeTagRow(d.ingles)}</div>`:'',
+        `<div class="section"><div class="section-label">Headline sugerida</div><div class="section-content">${d.headline||''}</div></div>`,
+        `<div class="section"><div class="section-label">Sobre (About) sugerido</div><div class="section-content">${d.sobre||''}</div></div>`,
+        `<div class="section"><div class="section-label">Direcionamento estratégico</div><div class="section-content" style="font-style:italic;">${d.direcao||''}</div></div>`,
+      ].filter(Boolean).join('');
+      const html = buildPDFHtml('Diagnóstico de Palavras-chave · LinkedIn', sections);
+      triggerPrint(html, 'turney-diagnostico.pdf');
+    }
+
+    // ─── ACTIONS ───────────────────────────────────────────────
+    function openWhatsApp() {
+      const name = state.answers[1] || '';
+      const msg  = encodeURIComponent(`Olá! Fiz o diagnóstico de palavras-chave da Turney Academy e quero construir meu LinkedIn estratégico. Meu nome é ${name}.`);
+      window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, '_blank');
+    }
+
+    function goBack() {
+      if (state.currentQ > 0) {
+        state.currentQ--;
+        render();
+      }
+    }
+
+    function handleSkip() {
+      state.answers[state.currentQ] = '(não informado)';
+      advance();
+    }
+
+    // ─── RADIO & CURRENCY HELPERS ──────────────────────────────
+    function selectRadio(el, qId) {
+      document.querySelectorAll('.radio-opt').forEach(o => o.classList.remove('selected'));
+      el.classList.add('selected');
+      const hiddenInput = document.getElementById('ans');
+      if (hiddenInput) hiddenInput.value = el.dataset.val;
+    }
+
+    function selectMoeda(moeda) {
+      document.querySelectorAll('.moeda-btn').forEach(b => b.classList.remove('active'));
+      event.target.classList.add('active');
+      const faixasPorMoeda = {
+        'R$': ['Até R$3.000','R$3.001–R$5.000','R$5.001–R$8.000','R$8.001–R$12.000','R$12.001–R$18.000','Acima de R$18.000'],
+        '€':  ['€500–€1.000','€1.001–€1.500','€1.501–€2.500','€2.501–€3.500','€3.501–€4.500','Acima de €4.500'],
+        '£':  ['£500–£1.000','£1.001–£1.500','£1.501–£2.500','£2.501–£3.500','£3.501–£4.500','Acima de £4.500'],
+        'US$': ['US$500–US$1.000','US$1.001–US$2.000','US$2.001–US$3.500','US$3.501–US$5.000','US$5.001–US$7.000','Acima de US$7.000'],
+      };
+      const letters = 'ABCDEF';
+      const wrap = document.getElementById('faixas-wrap');
+      if (!wrap) return;
+      const faixas = faixasPorMoeda[moeda] || [];
+      wrap.innerHTML = faixas.map((f,i) =>
+        `<button type="button" class="faixa-btn" onclick="selectFaixa('${f}')" data-faixa="${f}">
+          <span class="faixa-letter">${letters[i]}</span>${f}
+        </button>`
+      ).join('');
+      // reset hidden val moeda part
+      const hiddenInput = document.getElementById('ans');
+      if (hiddenInput) hiddenInput.value = JSON.stringify({ moeda, faixa: '' });
+    }
+
+    function selectFaixa(faixa) {
+      document.querySelectorAll('.faixa-btn').forEach(b => b.classList.remove('selected'));
+      const btn = [...document.querySelectorAll('.faixa-btn')].find(b => b.dataset.faixa === faixa);
+      if (btn) btn.classList.add('selected');
+      const activeMoeda = document.querySelector('.moeda-btn.active');
+      const moeda = activeMoeda ? activeMoeda.textContent : '';
+      const hiddenInput = document.getElementById('ans');
+      if (hiddenInput) hiddenInput.value = JSON.stringify({ moeda, faixa });
+    }
+
+    function showInputError(input, msg) {
+      input.style.borderColor = "#E07070";
+      input.style.boxShadow   = "0 0 0 3px rgba(224,112,112,0.18)";
+      let e = document.getElementById("input-error");
+      if (!e) { e = document.createElement("p"); e.id = "input-error";
+        e.style.cssText = "color:#E07070;font-size:12px;margin-top:8px;line-height:1.5;"; }
+      e.textContent = msg;
+      if (input.nextSibling !== e) input.parentNode.insertBefore(e, input.nextSibling);
+      input.focus();
+      setTimeout(() => { input.style.borderColor=""; input.style.boxShadow=""; e.textContent=""; }, 3500);
+    }
+    function isValidEmail(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v); }
+    function isValidPhone(v) { var d = v.replace(/[\s\-\(\)\+\.]/g,""); return /^\d{10,13}$/.test(d); }
+
+    function handleNext() {
+      const input = $('ans');
+      if (!input) return;
+      const val = input.value.trim();
+      const q   = QUESTIONS[state.currentQ];
+
+      // Empty check
+      if (!val && !q.optional) {
+        const msg = q.type === 'radio' ? 'Selecione uma das opções para continuar.'
+          : q.type === 'currency' ? 'Selecione a moeda e a faixa salarial para continuar.'
+          : 'Por favor, preencha este campo antes de avançar.';
+        showInputError(input, msg);
+        return;
+      }
+
+      // Currency: validate both moeda and faixa selected
+      if (q.type === 'currency' && val) {
+        try {
+          const obj = JSON.parse(val);
+          if (!obj.moeda || !obj.faixa) {
+            showInputError(input, 'Selecione a moeda e depois a faixa salarial.');
+            return;
+          }
+          state.answers[state.currentQ] = obj.moeda + ' ' + obj.faixa;
+          advance();
+          return;
+        } catch(e) { showInputError(input, 'Selecione a moeda e a faixa.'); return; }
+      }
+
+      if (q.id === 2 && val && !isValidEmail(val)) {
+        showInputError(input, 'Digite um e-mail válido. Ex: nome@email.com');
+        return;
+      }
+      if (q.id === 3 && val && !isValidPhone(val)) {
+        showInputError(input, 'Digite um número válido com DDD. Ex: 11 99999-0000');
+        return;
+      }
+
+      state.answers[state.currentQ] = val || '(não informado)';
+      advance();
+    }
+
+    function advance() {
+      const next = state.currentQ + 1;
+
+      // Send partial data after each lead capture answer (questions 0-4)
+      if (state.currentQ < DIAG_START) {
+        sendToSheet(true); // partial
+      }
+
+      // Show transition screen between lead capture and diagnostic
+      if (state.currentQ === DIAG_START - 1) {
+        state.showTransition = true;
+        render();
+        return;
+      }
+
+      state.currentQ = next;
+
+      if (state.currentQ >= QUESTIONS.length) {
+        state.loading = true;
+        render();
+        sendToSheet(false); // complete
+        generateResult();
+      } else {
+        render();
+      }
+    }
+
+    // ─── SHEET: envia dados parciais a cada resposta do lead ───
+    function sendToSheet(partial) {
+      try {
+        const payload = {
+          nome:             state.answers[1] || "",
+          email:            state.answers[2] || "",
+          whatsapp:         state.answers[3] || "",
+          salario_desejado: state.answers[0] || "",
+          salario_atual:    state.answers[4] || "",
+          parcial:          partial ? "sim" : "completo",
+        };
+        fetch(SHEET_WEBHOOK, {
+          method: "POST",
+          mode: "no-cors",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(payload)
+        });
+      } catch(e) {
+        console.warn("Sheet send failed (non-blocking):", e);
+      }
+    }
+
+    // ─── ENGINE LOCAL ─────────────────────────────────────────
+    function generateResult() {
+      const a = state.answers;
+      function w(str) { return (str || '').toLowerCase(); }
+      function has(str, terms) { const s = w(str); return terms.some(t => s.includes(t)); }
+      function uniq(arr) { return [...new Set(arr)]; }
+
+      const cargoRaw   = (a[5] || '').trim();
+      const mercadoRaw = a[6] || '';
+      const setorRaw   = a[7] || '';
+      const hojeRaw    = a[8] || '';
+      const expRaw     = (a[9]||'') + ' ' + (a[10]||'');
+      const resultRaw  = a[11] || '';
+      const ferrRaw    = w(a[12] || '');
+      const habilRaw   = w((a[13]||'') + ' ' + expRaw + ' ' + (a[15]||''));
+      const certRaw    = w(a[14] || '');
+      const tudo = w(cargoRaw+' '+mercadoRaw+' '+setorRaw+' '+hojeRaw+' '+expRaw+' '+ferrRaw+' '+habilRaw);
+      const isRemoto = has(mercadoRaw, ['remoto','remote','internacional','international','europa','canada','eua','exterior','fora','abroad','global']);
+      const isIngles = has(certRaw+mercadoRaw, ['inglês','ingles','english','advanced','fluente','bilíngue']);
+
+      const cargoBig = w(cargoRaw);
+      const matchCS        = has(cargoBig, ['customer success','cs manager','csm','success','customer','cx','suporte','support']);
+      const matchVendas    = has(cargoBig, ['vend','sales','comercial','account executive','bdr','sdr','business dev','revenue']);
+      const matchMarketing = has(cargoBig, ['marketing','growth','seo','conteúdo','content','mídia','performance','brand','social media','digital']);
+      const matchProduto   = has(cargoBig, ['product','produto','ux','ui','design','designer','researcher','experience']);
+      const matchProjetos  = has(cargoBig, ['project','projeto','pmo','scrum master','program manager','delivery','operações','operations','coordena']);
+      const matchTech      = has(cargoBig, ['engineer','developer','dev','dados','data','cloud','devops','software','tech','analytics','bi ','machine']);
+      const matchFinancas  = has(cargoBig, ['financ','contab','controller','fp&a','tesour','budget','tax','fiscal','cfo']);
+      const matchRH        = has(cargoBig, ['rh','people','talent','hr ','recursos humanos','recrutamento','cultura','culture','l&d','treinamento']);
+      const matchEngenharia= has(cargoBig, ['engenheir','industrial','manufatura','qualidade','supply chain','produção','logística','operacional']);
+      const matchJuridico  = has(cargoBig, ['jurídico','direito','legal','advogado','compliance','contratos','regulatory']);
+      const matchEducacao  = has(cargoBig, ['educação','instrucional','e-learning','treinamento','corporate trainer','knowledge']);
+
+      const isCS        = matchCS        || (!matchCS        && has(tudo, ['customer success','churn','nps','health score','retenção']));
+      const isVendas    = matchVendas    || (!matchVendas    && has(tudo, ['prospecção','pipeline','meta de venda','lead']));
+      const isMarketing = matchMarketing || (!matchMarketing && has(tudo, ['campanha','seo','conteúdo','social','ads','email marketing']));
+      const isProduto   = matchProduto   || (!matchProduto   && has(tudo, ['roadmap','backlog','user story','discovery','prototip']));
+      const isProjetos  = matchProjetos  || (!matchProjetos  && has(tudo, ['sprint','stakeholder','pmo','entrega','gestão de time']));
+      const isTech      = matchTech      || (!matchTech      && has(tudo, ['código','programação','banco de dados','api','cloud','devops']));
+      const isFinancas  = matchFinancas  || (!matchFinancas  && has(tudo, ['fluxo de caixa','dre','orçamento','análise financeira']));
+      const isRH        = matchRH        || (!matchRH        && has(tudo, ['recrutamento','clima','benefícios','people']));
+      const isEngenharia= matchEngenharia|| (!matchEngenharia&& has(tudo, ['lean','six sigma','iso','produção','processo industrial']));
+      const isJuridico  = matchJuridico  || (!matchJuridico  && has(tudo, ['contrato','due diligence','lgpd','regulatório']));
+      const isEducacao  = matchEducacao  || (!matchEducacao  && has(tudo, ['instrucional','trilha','lms','capacitação']));
+
+      const areaKey = isCS?'cs':isVendas?'vendas':isMarketing?'marketing':isProduto?'produto':
+                      isTech?'tech':isProjetos?'projetos':isFinancas?'financas':isRH?'rh':
+                      isEngenharia?'engenharia':isJuridico?'juridico':isEducacao?'educacao':'projetos';
+
+      // Detecta transição: área do cargo desejado vs experiência real
+      const areaNoExp = {
+        cs:         has(expRaw+hojeRaw, ['customer success','cs ','churn','nps','retenção','suporte','atendimento','cx']),
+        vendas:     has(expRaw+hojeRaw, ['vend','comercial','prospecção','pipeline','lead','sdr','bdr']),
+        marketing:  has(expRaw+hojeRaw, ['marketing','seo','campanha','mídia','conteúdo','ads','social','digital']),
+        produto:    has(expRaw+hojeRaw, ['produto','product','ux','roadmap','backlog','discovery']),
+        tech:       has(expRaw+hojeRaw, ['programação','dev','código','dados','cloud','sql','python','software']),
+        projetos:   has(expRaw+hojeRaw, ['projeto','pmo','scrum','sprint','delivery','coordena','gestor']),
+        financas:   has(expRaw+hojeRaw, ['financ','contab','dre','orçamento','fluxo de caixa','controladoria']),
+        rh:         has(expRaw+hojeRaw, ['rh','recrutamento','people','treinamento','clima','benefícios']),
+        engenharia: has(expRaw+hojeRaw, ['engenharia','lean','qualidade','iso','produção','supply']),
+        juridico:   has(expRaw+hojeRaw, ['jurídico','direito','contratos','compliance','lgpd']),
+        educacao:   has(expRaw+hojeRaw, ['educação','instrucional','lms','treinamento','capacitação']),
+      };
+      const isTransicao = cargoRaw.length > 0 && !areaNoExp[areaKey];
+
+      // Ferramentas e habilidades detectadas nas respostas do usuário
+      const ferrTermos = [
+        'jira','notion','figma','slack','excel','python','sql','power bi','hubspot','salesforce',
+        'trello','asana','github','aws','google analytics','monday','sap','tableau','canva','zoom',
+        'miro','confluence','teams','meta','google ads','mailchimp','rd station','pipedrive',
+        'gainsight','intercom','zendesk','mixpanel','churnzero','amplitude','hotjar','semrush',
+        'clickup','gitlab','docker','kubernetes','terraform','grafana','datadog','activecampaign',
+        'freshdesk','sharepoint','dynamics','oracle','totvs','quickbooks','contaazul','omie',
+        'workday','bamboohr','gupy','lever','greenhouse','articulate','moodle','google classroom',
+        'kahoot','mentimeter','adobe','autocad','solidworks','minitab','power automate','looker',
+        'dbt','databricks','snowflake','bigquery','mongodb','react','node','typescript','javascript',
+        'java','c#','.net','flutter','swift','linkedin sales navigator','outreach','apollo','lusha',
+      ];
+      const ferrUsuario = [];
+      ferrTermos.forEach(t => {
+        if (ferrRaw.includes(t))
+          ferrUsuario.push(t.split(' ').map(x=>x.charAt(0).toUpperCase()+x.slice(1)).join(' '));
+      });
+
+      const habilTermosBanco = [
+        'liderança','gestão','análise','planejamento','negociação','comunicação','vendas','marketing',
+        'produto','dados','projetos','qualidade','treinamento','recrutamento','desenvolvimento','design',
+        'estratégia','financ','controle','relatório','atendimento','suporte','operações','compliance',
+        'pesquisa','ux','ui','agile','scrum','kanban','excel','sql','python','power bi','tableau',
+        'onboarding','retenção','churn','nps','upsell','cross-sell','carteira','renovação',
+      ];
+      const habilDetectadas = habilTermosBanco
+        .filter(t => habilRaw.includes(t))
+        .map(t => t.charAt(0).toUpperCase() + t.slice(1));
+
+      // Bancos por área
+      const variacoesPorArea = {
+        cs:['Customer Success Manager','Customer Experience Manager','Client Success Lead','Account Manager','CX Specialist'],
+        vendas:['Account Executive','Business Development Manager','Sales Manager','Inside Sales Specialist','Revenue Manager'],
+        marketing:['Digital Marketing Manager','Growth Marketer','Content Strategist','Performance Marketing Specialist','Brand Manager'],
+        produto:['Product Manager','Product Owner','UX Researcher','Product Analyst','Head of Product'],
+        tech:['Data Analyst','Software Engineer','BI Analyst','Cloud Engineer','Systems Analyst'],
+        projetos:['Project Manager','Scrum Master','PMO Analyst','Program Manager','Operations Manager'],
+        financas:['Financial Analyst','FP&A Analyst','Controller','Finance Business Partner','Treasury Analyst'],
+        rh:['HR Business Partner','Talent Acquisition Specialist','People Analyst','L&D Specialist','HR Manager'],
+        engenharia:['Process Engineer','Quality Engineer','Industrial Engineer','Supply Chain Analyst','Operations Engineer'],
+        juridico:['Corporate Lawyer','Compliance Officer','Legal Analyst','Contract Manager','Regulatory Affairs Specialist'],
+        educacao:['Instructional Designer','L&D Manager','Corporate Trainer','E-learning Specialist','Education Consultant'],
+      };
+      const kwPorArea = {
+        cs:['Customer Success','Churn Reduction','NPS','Onboarding','Retention','Health Score','SaaS','Account Management','Customer Experience','Renewal'],
+        vendas:['Sales Strategy','Lead Generation','Pipeline Management','CRM','B2B Sales','Account Management','Revenue Growth','Negotiation','SaaS Sales','Outbound'],
+        marketing:['SEO','SEM','Google Ads','Meta Ads','CRM','Inbound Marketing','Email Marketing','Analytics','Conversion Rate','A/B Testing'],
+        produto:['Product Discovery','Roadmap','OKRs','User Research','A/B Testing','Backlog','Metrics','Go-to-Market','Prototyping','Stakeholder Management'],
+        tech:['Cloud Computing','DevOps','Agile','SQL','Python','API Integration','Data Engineering','Machine Learning','CI/CD','Analytics'],
+        projetos:['Project Management','Agile','Scrum','Kanban','OKRs','Risk Management','Stakeholder Management','Budget Control','PMO','Change Management'],
+        financas:['Financial Planning','FP&A','Budget Management','Financial Reporting','Cash Flow','IFRS','Excel Advanced','Power BI','Cost Analysis','Treasury'],
+        rh:['Talent Acquisition','Employee Engagement','Performance Management','L&D','Compensation','HRBP','Onboarding','Employer Branding','People Analytics','Culture'],
+        engenharia:['Lean Manufacturing','Six Sigma','Supply Chain','Quality Management','Process Optimization','ISO','Continuous Improvement','KPI','Industrial Engineering','FMEA'],
+        juridico:['Contract Law','Compliance','LGPD','GDPR','Corporate Law','Due Diligence','M&A','Regulatory Affairs','Legal Research','Risk Management'],
+        educacao:['Instructional Design','E-learning','LMS','Training & Development','Curriculum Design','ADDIE','Blended Learning','Corporate Training','Knowledge Management','Facilitation'],
+      };
+      const hardSkillsPorArea = {
+        cs:['Gestão de Carteira de Clientes','Análise de Churn','Onboarding de Clientes','Estratégias de Retenção','NPS & CSAT','Negociação de Renovação','Upsell & Cross-sell','CRM'],
+        vendas:['Prospecção B2B','Gestão de Pipeline','Negociação','Gestão de Contas','Métricas de Vendas','Sales Enablement','Gestão de Contratos','Customer Success'],
+        marketing:['Gestão de Campanhas','Análise de Dados','SEO Técnico','Criação de Conteúdo','Automação de Marketing','CRO','Media Planning','Marketing Analytics'],
+        produto:['Product Discovery','Análise de Métricas','Prototipagem','User Research','Gestão de Backlog','Roadmap','Testes A/B','Go-to-Market'],
+        tech:['Programação','Banco de Dados','Cloud Computing','Segurança da Informação','DevOps','APIs & Integrações','Análise de Dados','Arquitetura de Sistemas'],
+        projetos:['Gestão de Projetos','Controle de Escopo','Análise de Riscos','Gestão de Orçamento','Relatórios Gerenciais','Gestão de Mudanças','Gestão de Stakeholders','Planejamento Estratégico'],
+        financas:['Análise Financeira','Modelagem Financeira','Gestão de Orçamento','Relatórios Gerenciais','Fluxo de Caixa','FP&A','Controladoria','Análise de Rentabilidade'],
+        rh:['Recrutamento & Seleção','Gestão de Desempenho','Treinamento e Desenvolvimento','People Analytics','Gestão de Benefícios','Employee Experience','Employer Branding','Gestão de Clima'],
+        engenharia:['Gestão de Qualidade','Otimização de Processos','Lean Manufacturing','Análise de Indicadores','Gestão de Fornecedores','Six Sigma','Melhoria Contínua','Gestão de Produção'],
+        juridico:['Elaboração de Contratos','Due Diligence','Compliance Regulatório','Análise Jurídica','Gestão de Riscos Legais','LGPD','Direito Societário','Negociação Contratual'],
+        educacao:['Design Instrucional','Criação de Trilhas','Facilitação','Gestão de LMS','Avaliação de Treinamentos','E-learning','Gestão do Conhecimento','Educação Corporativa'],
+      };
+      const ferramentasPorArea = {
+        cs:['Salesforce','HubSpot','Gainsight','Intercom','Zendesk','Mixpanel','ChurnZero','Slack','Notion','Excel'],
+        vendas:['Salesforce','HubSpot','Pipedrive','Outreach','LinkedIn Sales Navigator','Zoom','Slack','Excel','Notion','Monday.com'],
+        marketing:['Google Analytics','Meta Business Suite','HubSpot','Semrush','Mailchimp','RD Station','Hotjar','Looker Studio','Canva','Notion'],
+        produto:['Figma','Jira','Notion','Miro','Amplitude','Mixpanel','Hotjar','Productboard','Confluence','Trello'],
+        tech:['Jira','GitHub','AWS','Docker','PostgreSQL','Python','VS Code','Grafana','Confluence','Slack'],
+        projetos:['Jira','MS Project','Asana','Notion','Trello','Monday.com','Confluence','Slack','Excel','Power BI'],
+        financas:['Excel Avançado','Power BI','SAP','Tableau','Oracle','SQL','Python','Conta Azul','Totvs','QuickBooks'],
+        rh:['SAP SuccessFactors','Workday','Gupy','LinkedIn Recruiter','BambooHR','Greenhouse','Excel','Power BI','ADP','Lever'],
+        engenharia:['AutoCAD','SolidWorks','SAP','ERP','Minitab','Excel Avançado','Power BI','MS Project','ISO Tools','FMEA'],
+        juridico:['DocuSign','SharePoint','Jusbrasil','Thomson Reuters','SAP','Excel','Notion','Teams','LexisNexis','Relatórios Jurídicos'],
+        educacao:['Articulate 360','Adobe Captivate','Moodle','Zoom','Google Classroom','Canva','Notion','PowerPoint','Kahoot','Mentimeter'],
+      };
+
+      const hardBase   = hardSkillsPorArea[areaKey] || hardSkillsPorArea['projetos'];
+      const ferrPadrao = ferramentasPorArea[areaKey] || ferramentasPorArea['projetos'];
+
+      // ── Lógica diferenciada: transição vs mesma área ──────────
+      let hard_skills, ferramentas, keywords, alertas = [], notaTransicao = '';
+
+      if (isTransicao) {
+        // Hard skills: apenas o que o usuário confirmou + sugestões de mercado marcadas com *
+        const hardConfirmadas = uniq(habilDetectadas.slice(0, 5));
+        const hardSugestoes   = hardBase.filter(h => !hardConfirmadas.some(c => w(c).includes(w(h)))).slice(0, 5);
+        hard_skills = hardConfirmadas.length > 0
+          ? [...hardConfirmadas, ...hardSugestoes.map(s => s + ' ★')]
+          : hardBase.slice(0, 5).map(s => s + ' ★');
+
+        // Ferramentas: SOMENTE as que o usuário mencionou — nenhuma inferência
+        ferramentas = ferrUsuario.length > 0 ? ferrUsuario.slice(0, 6) : [];
+
+        // Keywords: conceituais — seguras para usar independente de nível
+        keywords = kwPorArea[areaKey] || kwPorArea['projetos'];
+
+        notaTransicao = 'Você está em transição de carreira. Os itens marcados com ★ são referências de mercado para o cargo desejado — não os adicione ao LinkedIn sem ter experiência real. Use-os como guia do que desenvolver.';
+        alertas.push('Transição de carreira identificada: seu histórico é de uma área diferente do cargo-alvo. Adicione ao LinkedIn apenas o que você genuinamente domina. Itens com ★ são sugestões para seu desenvolvimento, não para inclusão imediata no perfil.');
+        if (ferrUsuario.length === 0)
+          alertas.push('Nenhuma ferramenta da nova área foi identificada nas suas respostas. Antes de listá-las no LinkedIn, garanta ao menos um nível básico real de uso — seja por curso, projeto próprio ou trabalho voluntário.');
+      } else {
+        // Mesma área: mescla livre entre mencionado e sugestões
+        hard_skills = uniq([...habilDetectadas.slice(0,4), ...hardBase]).slice(0,8);
+        ferramentas = uniq([...ferrUsuario, ...ferrPadrao]).slice(0,8);
+        keywords    = kwPorArea[areaKey] || kwPorArea['projetos'];
+        if (!resultRaw || resultRaw.length < 20)
+          alertas.push('Seus resultados foram pouco detalhados. Números e métricas aumentam sua credibilidade com recrutadores internacionais.');
+        if (!ferrRaw || ferrRaw.length < 8)
+          alertas.push('Ferramentas específicas não foram mencionadas. Listá-las no LinkedIn melhora seu ranqueamento em buscas técnicas.');
+      }
+      if (!isIngles && isRemoto)
+        alertas.push('Você busca mercado internacional mas não mencionou idiomas. Indicar inglês no perfil é essencial para vagas remotas globais.');
+
+      const variacoes = variacoesPorArea[areaKey] || variacoesPorArea['projetos'];
+      const cargo_alvo = cargoRaw ||
+        (isCS?'Customer Success Manager':isVendas?'Especialista em Vendas':isMarketing?'Especialista em Marketing Digital':
+         isProduto?'Product Manager':isTech?'Analista de Dados / Tech':isProjetos?'Gerente de Projetos':
+         isFinancas?'Analista Financeiro':isRH?'HR Business Partner':isEngenharia?'Engenheiro de Processos':
+         isJuridico?'Advogado Corporativo':isEducacao?'Especialista em L&D':'Profissional em Transição de Carreira');
+
+      // Soft skills — mais flexíveis, OK sugerir em transição
+      const transferiveisBanco = [
+        'Comunicação com clientes: capacidade de construir relacionamentos de confiança e entender necessidades',
+        'Orientação para resultado: foco em metas mensuráveis e indicadores de desempenho claros',
+        'Gestão de múltiplas prioridades: equilibrar demandas simultâneas sem perder qualidade de entrega',
+        'Visão analítica: hábito de basear decisões em dados e indicadores objetivos',
+        'Colaboração cross-funcional: atuação com diferentes áreas, culturas e perfis profissionais',
+        'Adaptabilidade: facilidade em operar em ambientes de mudança e alta ambiguidade',
+        'Liderança de times: coordenar pessoas com foco em entrega e desenvolvimento',
+        'Resolução de problemas: identificação de causa raiz e implementação de soluções práticas',
+        'Pensamento estratégico: conectar ações operacionais aos objetivos maiores do negócio',
+      ];
+      const transferiveisPrioridade = {
+        cs:[0,1,7], vendas:[1,7,8], marketing:[3,2,8], produto:[3,7,8],
+        tech:[3,6,7], projetos:[2,6,7], financas:[3,2,8], rh:[4,6,2],
+        engenharia:[3,7,8], juridico:[7,3,8], educacao:[0,4,6],
+      };
+      const idxs = isTransicao ? [4,5,2,7] : (transferiveisPrioridade[areaKey] || [0,1,2]);
+      const transferiveis = idxs.map(i => transferiveisBanco[i]);
+
+      const inglesGeral = ['Remote Work','International Teams','Stakeholder Management','Data-Driven','Cross-functional Collaboration'];
+      const inglesArea  = {
+        cs:['Customer Success','Churn Management','Customer Experience','Account Expansion','Renewal Management'],
+        vendas:['B2B Sales','Revenue Operations','Account Management','Business Development','Sales Enablement'],
+        marketing:['Digital Marketing','Performance Marketing','Growth Hacking','Brand Strategy','Content Marketing'],
+        produto:['Product Management','User Experience','Go-to-Market','Product Strategy','Customer Centricity'],
+        tech:['Software Engineering','Cloud Architecture','DevOps','Data Engineering','Technical Leadership'],
+        projetos:['Project Management','Change Management','Program Management','PMO','Delivery Management'],
+        financas:['Financial Planning','FP&A','Financial Analysis','Management Reporting','Business Controlling'],
+        rh:['HR Business Partner','Talent Management','People Operations','Organizational Development','L&D'],
+        engenharia:['Process Engineering','Quality Assurance','Supply Chain','Lean Manufacturing','Industrial Management'],
+        juridico:['Corporate Compliance','Legal Operations','Contract Management','Regulatory Affairs','Risk Management'],
+        educacao:['Learning & Development','Instructional Design','Corporate Education','E-learning','Training Management'],
+      };
+      const ingles = isRemoto ? uniq([...(inglesArea[areaKey]||inglesGeral), ...inglesGeral]).slice(0,6) : (inglesArea[areaKey]||inglesGeral).slice(0,4);
+      const remoto = isRemoto ? ['Remote-ready','Async Communication','International Teams','Global Mindset'] : [];
+
+      const setorLabel = {
+        cs:'SaaS & Customer Experience', vendas:'B2B & Vendas Consultivas',
+        marketing:'Marketing Digital & Growth', produto:'Produto & UX', tech:'Tech & Data',
+        projetos:'Gestão & Operações', financas:'Finanças & Controladoria', rh:'People & Culture',
+        engenharia:'Engenharia & Supply Chain', juridico:'Jurídico & Compliance', educacao:'L&D & Educação Corporativa',
+      };
+      const setorH = setorLabel[areaKey] || 'Corporativo';
+
+      // ── Headline: Cargo | Especialidade | Habilidades confirmadas ──────────────
+      // Usa APENAS o que o usuário mencionou — sem inventar
+      // Transição: usa habilidades confirmadas (não ferramentas da área nova)
+      // Mesma área: prioriza ferramentas mencionadas, depois habilidades, depois hard skills do cargo
+      let habilH;
+      if (isTransicao) {
+        // Em transição: só habilidades que a pessoa confirmou ter
+        habilH = habilDetectadas.length > 0
+          ? habilDetectadas.slice(0,3).join(' · ')
+          : ferrUsuario.length > 0 ? ferrUsuario.slice(0,3).join(' · ') : setorH;
+      } else {
+        // Mesma área: ferramentas confirmadas > habilidades confirmadas > padrão do cargo
+        habilH = ferrUsuario.length > 0
+          ? ferrUsuario.slice(0,3).join(' · ')
+          : habilDetectadas.length > 0
+            ? habilDetectadas.slice(0,3).join(' · ')
+            : hardBase.slice(0,3).join(' · ');
+      }
+      const headline = cargo_alvo + ' | ' + setorH + ' | ' + habilH;
+
+      const expAnos  = has(expRaw,['10 anos','10 year','dez'])?'10+':has(expRaw,['8 anos','8 year','oito'])?'8+':has(expRaw,['5 anos','5 year','cinco'])?'5+':has(expRaw,['3 anos','3 year','três'])?'3+':'';
+      const areaLabel = {cs:'Customer Success',vendas:'Vendas B2B',marketing:'Marketing Digital',produto:'Produto',
+        tech:'Tecnologia & Dados',projetos:'Gestão de Projetos',financas:'Finanças',rh:'People & Culture',
+        engenharia:'Engenharia',juridico:'Direito Corporativo',educacao:'Educação Corporativa'};
+      const areaAtual = areaLabel[areaKey] || 'sua área'; // área do CARGO DESEJADO
+
+      // ── Sobre: storytelling em 3 partes — baseado no que a pessoa REALMENTE tem ──
+      const expAnosLabel = expAnos ? ' com ' + expAnos + ' anos de experiência' : '';
+
+      // PARTE 1 — Quem você é profissionalmente (baseado na experiência real)
+      // Em transição: descreve a área atual/passada, não o cargo desejado
+      // Na mesma área: descreve a área com tempo de experiência
+      let parteQuem;
+      if (isTransicao) {
+        const areaHoje = hojeRaw.length > 8
+          ? hojeRaw.charAt(0).toUpperCase() + hojeRaw.slice(1,80)
+          : 'diferentes áreas';
+        parteQuem = 'Profissional' + expAnosLabel + ' de experiência, com trajetória em ' + areaHoje.split(' ').slice(0,6).join(' ') + ', em transição para a área de ' + areaAtual + '.';
+      } else {
+        parteQuem = 'Profissional de ' + areaAtual + expAnosLabel + '.';
+      }
+
+      // PARTE 2 — Problema que resolve (storytelling com impacto real)
+      // Se a pessoa trouxe resultados, incorpora o contexto; senão usa frase base da área
+      const temNumero = has(resultRaw,['%','reduz','aument','lanç','economiz','cresci','melhor','impacto','result']);
+      const problemaBase = {
+        cs:         'Ajudo empresas a aumentar a retenção de clientes e reduzir churn, transformando a experiência do cliente em vantagem competitiva.',
+        vendas:     'Ajudo empresas a crescer receita de forma consistente por meio de prospecção consultiva, gestão de pipeline e relacionamento estratégico com clientes.',
+        marketing:  'Ajudo empresas a aumentar a aquisição e retenção de clientes por meio de estratégias de performance, conteúdo e análise de dados.',
+        produto:    'Ajudo equipes a construir e evoluir produtos digitais que resolvem problemas reais de usuários, com base em dados, pesquisa e iteração contínua.',
+        tech:       'Ajudo empresas a construir soluções tecnológicas escaláveis e confiáveis, com foco em qualidade, eficiência e impacto no negócio.',
+        projetos:   'Ajudo organizações a entregar iniciativas complexas com clareza de escopo, controle de prazo e alinhamento entre times.',
+        financas:   'Ajudo empresas a tomar decisões mais sólidas por meio de análise financeira, planejamento orçamentário e visibilidade de resultados.',
+        rh:         'Ajudo organizações a atrair, desenvolver e engajar talentos que impulsionam a cultura e os resultados do negócio.',
+        engenharia: 'Ajudo operações industriais a ganhar eficiência, reduzir desperdício e elevar a qualidade de processos e entregas.',
+        juridico:   'Ajudo empresas a operar com segurança jurídica, mitigando riscos contratuais e regulatórios de forma estratégica.',
+        educacao:   'Ajudo organizações a desenvolver as competências dos seus times por meio de trilhas de aprendizado estruturadas e mensuráveis.',
+      };
+      const problemaFrase = problemaBase[areaKey] || problemaBase['projetos'];
+      // Se tem resultados reais, adiciona contexto de impacto
+      const parteProblema = temNumero
+        ? problemaFrase.replace(/\.$/, '') + ' — com histórico de resultados mensuráveis.'
+        : problemaFrase;
+
+      // PARTE 3 — Habilidades reais (apenas confirmadas pelo usuário, sem inventar)
+      // Transição: só habilidades detectadas nas respostas (sem ★)
+      // Mesma área: habilidades confirmadas + complemento do cargo
+      const hardParaSobre = hard_skills.filter(h => !h.endsWith(' ★')).slice(0,6);
+      const habilParaSobre = hardParaSobre.length > 0
+        ? hardParaSobre
+        : isTransicao
+          ? (habilDetectadas.length > 0 ? habilDetectadas.slice(0,5) : transferiveis.slice(0,4).map(t=>t.split(':')[0]))
+          : hardBase.slice(0,5);
+      const partHabilidades = habilParaSobre.map(h => '• ' + h).join('\n');
+
+      // Monta o About completo em storytelling
+      const sobre = parteQuem + '\n\n' + parteProblema + '\n\nPrincipais competências:\n' + partHabilidades
+        + (isTransicao ? '\n\n[Nota: estou em transição de carreira — adicione ao seu About apenas competências que você genuinamente possui.]' : '');
+
+      const experiencias = isTransicao
+        ? 'Em transição de carreira, destaque experiências anteriores que se conectam ao novo cargo. Use verbos de ação e mostre habilidades transferíveis com resultados concretos — mesmo que em área diferente. Ex: "Liderou equipe de 8 pessoas, reduzindo tempo de entrega em 30%." Isso demonstra capacidade de gestão independentemente da área.'
+        : 'Em cada cargo, use verbos de ação (liderou, implementou, reduziu, aumentou) seguidos de contexto e resultado com número. Ex: "Reduzi o churn em 18% em 6 meses por meio de processo estruturado de onboarding e acompanhamento de health score."';
+
+      const skills = isTransicao
+        ? 'Adicione ao LinkedIn apenas as skills que você realmente domina. As palavras-chave mapeadas (' + keywords.slice(0,4).join(', ') + ') são as mais buscadas para o cargo — use-as como guia do que desenvolver e incluir conforme for adquirindo experiência real.'
+        : 'Adicione como skills prioritárias: ' + keywords.slice(0,5).join(', ') + '. Use os termos em inglês — são os mais buscados por recrutadores internacionais.';
+
+      const direcao = isTransicao
+        ? 'Você está em transição para ' + cargo_alvo + ' — desafiador, mas viável com o posicionamento certo. A estratégia aqui é destacar habilidades transferíveis e ser transparente sobre o momento da carreira. Não tente simular experiência que não tem: recrutadores percebem e isso prejudica a credibilidade. Construa autoridade mostrando o que você já entrega e seu comprometimento com a nova área.' + (isRemoto ? ' Para o mercado internacional, seja ainda mais específico sobre o valor que você oferece nessa transição.' : '') + ' Projetos pessoais, cursos e certificações da área-destino são fundamentais para reforçar o perfil neste momento.'
+        : 'Com base no seu perfil, o posicionamento como ' + cargo_alvo + ' no mercado ' + (isRemoto?'internacional e remoto':'brasileiro e de alta performance') + ' é estratégico e viável. As palavras-chave mapeadas cobrem o vocabulário técnico da área de ' + areaDesc + ' e os termos que recrutadores de ' + setorH + ' buscam diretamente no LinkedIn.' + (isRemoto?' A combinação de termos em português e inglês amplia sua visibilidade em buscas globais.':'') + ' Aplique essas palavras-chave nos campos corretos do perfil e o algoritmo do LinkedIn passará a te recomendar para as vagas certas.';
+
+      state.result = { cargo_alvo, variacoes, keywords, hard_skills, ferramentas, transferiveis, ingles, remoto, headline, sobre, experiencias, skills, direcao, alertas, isTransicao, notaTransicao };
+      state.loading = false;
+      render();
+    }
+    document.addEventListener("DOMContentLoaded", function() { render(); });
+  </script>
+</body>
+</html>
